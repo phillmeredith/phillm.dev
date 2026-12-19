@@ -242,6 +242,7 @@ html.sc-lock,html.sc-lock body{overflow:hidden}
 .sc__gal .sl.on{opacity:1;visibility:visible;transition:opacity .5s ease}
 .sc__gal .sl img{display:block}
 .sc__gal .sl.pad img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.sc__gal .sl.mid img{object-position:center}
 .sc__gal .sl.ph img{position:absolute;top:18px;bottom:44px;left:50%;height:calc(100% - 62px);width:auto;aspect-ratio:600/1298;object-fit:cover;object-position:top;border-radius:16px;transform:translate(-50%,8px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .sc__gal .sl.ph.on img{transform:translate(-50%,0)}
 .sc__gal .nav{opacity:1}
@@ -333,7 +334,7 @@ html.sc-lock,html.sc-lock body{overflow:hidden}
 <main class="grid" id="grid">
 <h3 class="sec" style="--i:0"><span>Games</span><em>3</em></h3>
 <div class="card" style="--i:0;--c:#AFC0FF">
-  <div class="art dev2"><div class="slide on"><div class="ipad"><img src="shots/silver.webp" alt="Silver Stables on iPad, with sample data" loading="lazy" width="960" height="720"></div></div><div class="slide"><div class="dev" style="--sb:#150d05"><img src="shots/silver-phone.webp" alt="Silver Stables on iPhone, with sample data" loading="lazy" width="600" height="1298"></div></div><button class="nav prev" aria-label="Previous view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="nav next" aria-label="Next view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="dots" role="tablist" aria-label="Device"><button class="dot on" aria-label="iPad view" aria-selected="true"></button><button class="dot" aria-label="iPhone view" aria-selected="false"></button></div></div>
+  <div class="art dev2"><div class="slide on"><div class="ipad"><img src="shots/silver.webp" alt="Silver Stables: flying the winged horse over a lake" loading="lazy" width="960" height="720"></div></div><div class="slide"><div class="dev" style="--sb:#150d05"><img src="shots/silver-phone.webp" alt="Silver Stables on iPhone, riding to the first jump" loading="lazy" width="1300" height="600"></div></div><button class="nav prev" aria-label="Previous view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="nav next" aria-label="Next view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="dots" role="tablist" aria-label="Device"><button class="dot on" aria-label="iPad view" aria-selected="true"></button><button class="dot" aria-label="iPhone view" aria-selected="false"></button></div></div>
   <div class="top"><h2>Silver Stables</h2></div>
   <p>Ride a horse through a 3D woodland with weather and seasons. Runs in the browser.</p>
   <a class="link" href="https://silverstable.phillm.dev" target="_blank" rel="noopener"><span>silverstable.phillm.dev</span><span class="ar">↗</span></a>
@@ -490,7 +491,8 @@ const I={
 };
 const W='Wednesday',Th='Thursday';
 const D={
- silver:{meta:['Three.js','Ride or walk','Runs in the browser','Touch controls for iPad'],
+ silver:{gal:[['1','The title screen'],['2','The horse creator'],['3','Talking to Geoff at the stables'],['4','The map of the island'],['5','The wild herd'],['6','Foals grazing by the stables'],['7','Riding into the sea'],['8','Flying over the mountains'],['9','A lake at sunset'],['10','The stables from above']],
+  meta:['Three.js','Ride or walk','Runs in the browser','Touch controls for iPad'],
   feats:[['map','Thistledown Isle','Woods, a meadow and lake, the Tors, a valley, beaches and the sea, about a kilometre across.'],
    ['palette','Make your own horse','15 breeds, every part of the body, markings and painting right on the coat.'],
    ['spark','Real paces','Walk, trot, canter and gallop matched to the stride, so the hooves never slide.'],
@@ -668,8 +670,9 @@ document.getElementById('scGal').addEventListener('click',e=>{const g=e.currentT
 function open(card,key){const d=D[key];last=card;
  const name=card.querySelector('h2').firstChild.textContent.trim(),line=card.querySelector('p').textContent,a=card.querySelector('a.link');
  panel.style.setProperty('--sc',getComputedStyle(card).getPropertyValue('--c'));
- const imgs=[...card.querySelectorAll('.art img')];
- const gal=document.getElementById('scGal');gal.innerHTML=imgs.map((im,i)=>`<div class="sl ${i?'ph':'pad'}${i?'':' on'}"><img src="${im.getAttribute('src')}" alt="${esc(im.alt)}"></div>`).join('')+(imgs.length>1?`<button class="nav prev" type="button" aria-label="iPad view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="nav next" type="button" aria-label="iPhone view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="dots"><button class="dot on" type="button" aria-label="iPad view"></button><button class="dot" type="button" aria-label="iPhone view"></button></div>`:'');galGo(0);
+ const imgs=[...card.querySelectorAll('.art img')].map(im=>({src:im.getAttribute('src'),alt:im.alt,wide:+im.getAttribute('width')>+im.getAttribute('height'),mid:!!d.gal})).concat((d.gal||[]).map(([n,alt])=>({src:`shots/${key}-${n}.webp`,alt,wide:true,mid:true})));
+ const many=imgs.length>2,lab=i=>many?esc(imgs[i].alt):(i?'iPhone view':'iPad view');
+ const gal=document.getElementById('scGal');gal.innerHTML=imgs.map((im,i)=>`<div class="sl ${im.wide?'pad':'ph'}${im.mid?' mid':''}${i?'':' on'}"><img src="${im.src}" alt="${esc(im.alt)}"></div>`).join('')+(imgs.length>1?`<button class="nav prev" type="button" aria-label="${many?'Previous picture':'iPad view'}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="nav next" type="button" aria-label="${many?'Next picture':'iPhone view'}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="dots">${imgs.map((_,i)=>`<button class="dot${i?'':' on'}" type="button" aria-label="${lab(i)}"></button>`).join('')}</div>`:'');galGo(0);
  document.getElementById('scTitle').textContent=name;document.getElementById('scLine').textContent=line;
  const go=document.getElementById('scGo');if(a){go.href=a.href;go.classList.remove('off');go.innerHTML=`Open ${esc(a.querySelector('span').textContent)} <span class="ar">↗</span>`}else{go.removeAttribute('href');go.classList.add('off');go.textContent='Not public yet'}
  document.getElementById('scMeta').innerHTML=d.meta.map(m=>`<span>${esc(m)}</span>`).join('');
