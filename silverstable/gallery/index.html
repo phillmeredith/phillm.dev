@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Silver Stables pictures · phillm.dev</title>
+<meta name="description" content="Pictures from Silver Stables, a horse riding game.">
+<meta property="og:title" content="Silver Stables pictures">
+<meta property="og:image" content="https://phillm.dev/shots/silver-1.webp">
+<link rel="preload" href="/fonts/instrument-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/shots/silver-1.webp" as="image">
+<style>
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans-normal.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b0c0e;color:#e4e6e9;font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.lb{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.top{display:flex;align-items:center;gap:14px;padding:16px 16px 0 22px;min-height:56px}
+.name{font:600 15px/1 inherit;font-family:inherit;color:#e4e6e9;white-space:nowrap}
+.n{font:500 13px/1 inherit;font-family:inherit;color:#8d9298;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{flex:1;min-width:0;font-size:14.5px;line-height:1.3;color:#c9ccd0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.play{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.07);font-size:14px;font-weight:500;color:#c9ccd0;white-space:nowrap;transition:background-color .2s,color .2s}
+.play:hover{background:rgba(255,255,255,.14);color:#fff}
+.x,.nav{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.07);color:#c9ccd0;transition:background-color .2s,color .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.x:hover,.nav:hover{background:rgba(255,255,255,.14);color:#fff}
+.x:hover{transform:rotate(90deg)}
+.x svg,.nav svg{width:18px;height:18px}
+a:focus-visible,button:focus-visible{outline:2px solid #8d9298;outline-offset:2px}
+.stage{position:relative;min-height:0;display:grid;place-items:center;padding:14px 72px}
+.img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;opacity:0;transform:scale(.985);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.img.on{opacity:1;transform:none}
+.nav{position:absolute;top:50%;margin-top:-20px}
+.nav.prev{left:16px}.nav.next{right:16px}
+.nav.prev:hover{transform:translateX(-2px)}.nav.next:hover{transform:translateX(2px)}
+.at-first .prev,.at-last .next{visibility:hidden}
+.thumbs{display:flex;gap:8px;padding:12px 16px max(18px,env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:96px;aspect-ratio:16/9;border-radius:7px;overflow:hidden;opacity:.42;transform:scale(.94);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.thumbs button:hover{opacity:.75}
+.thumbs button.on{opacity:1;transform:none}
+.thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:620px){.stage{padding:10px 0}.nav{display:none}.img{border-radius:0}.thumbs button{width:72px}.top{padding-left:16px;gap:10px}.name,.play span{display:none}.play{padding:0 14px}}
+</style>
+</head>
+<body>
+<div class="lb" id="lb">
+  <div class="top"><span class="name">Silver Stables</span><span class="n" id="n"></span><span class="cap" id="cap"></span><a class="play" href="https://silverstable.phillm.dev" target="_blank" rel="noopener"><span>Play</span> ↗</a><a class="x" href="/" aria-label="Back to phillm.dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></a></div>
+  <div class="stage" id="stage"><img class="img" id="img" alt=""><button class="nav prev" type="button" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="nav next" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+<script>
+(()=>{
+const G=[['1','The title screen'],['2','The horse creator'],['3','At the stables'],['4','Talking to Geoff'],['5','Riding to the first jump'],['6','Ask your horse'],['7','The menu'],['8','The map of the island'],['9','Splashing through a puddle'],['10','The wild herd'],['11','A family of horses'],['12','Foals grazing'],['13','Riding into the sea'],['14','The herd at dawn'],['15','Flying over a lake'],['16','Flying over the mountains'],['17','Riding on iPhone'],['18','A misty peak'],['19','A snowy lake'],['20','A forest lake'],['21','A blue valley'],['22','A lake at sunset'],['23','A mirror lake'],['24','Backlit pines'],['25','Above the clouds'],['26','A sandy isle'],['27','The stables from the front'],['28','The stables from the side'],['29','The stable yard'],['30','The arena from above']].map(([n,alt])=>({src:`/shots/silver-${n}.webp`,th:`/shots/silver-${n}-t.webp`,xl:`/shots/silver-${n}-xl.webp`,alt}));
+const lb=document.getElementById('lb'),img=document.getElementById('img'),th=document.getElementById('thumbs');let i=-1;const set=(x,g)=>{x.sizes='100vw';x.srcset=`${g.src} 1920w, ${g.xl} 3200w`;x.src=g.src};
+th.innerHTML=G.map(g=>`<button type="button"><img src="${g.th}" alt=""></button>`).join('');
+[...th.children].forEach((b,k)=>b.setAttribute('aria-label',G[k].alt));
+const go=(n,smooth)=>{n=Math.max(0,Math.min(G.length-1,n));if(n===i)return;i=n;const g=G[i];
+ lb.classList.toggle('at-first',i===0);lb.classList.toggle('at-last',i===G.length-1);
+ document.getElementById('n').textContent=`${i+1} / ${G.length}`;document.getElementById('cap').textContent=g.alt;
+ img.classList.remove('on');const pre=new Image();pre.onload=pre.onerror=()=>{if(G[i]!==g)return;set(img,g);img.alt=g.alt;requestAnimationFrame(()=>img.classList.add('on'))};set(pre,g);
+ [i-1,i+1].forEach(k=>{if(G[k])set(new Image(),G[k])});
+ [...th.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i)});
+ th.children[i].scrollIntoView({block:'nearest',inline:'center',behavior:smooth?'smooth':'auto'});
+ history.replaceState(null,'',i?`#${i+1}`:location.pathname)};
+lb.querySelector('.prev').addEventListener('click',()=>go(i-1,1));lb.querySelector('.next').addEventListener('click',()=>go(i+1,1));
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...th.children].indexOf(b),1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1,1);else if(e.key==='ArrowLeft')go(i-1,1);else if(e.key==='Home')go(0,1);else if(e.key==='End')go(G.length-1,1);else if(e.key==='Escape')location.href='/'});
+let x0=null;const st=document.getElementById('stage');st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1),1);x0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1,1));
+})();
+</script>
+</body>
+</html>
